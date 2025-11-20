@@ -1,0 +1,471 @@
+/* ---------- Reset & Base ---------- */
+*{box-sizing:border-box;
+  margin:0;
+  padding:0}
+html,body{height:100%}
+body{
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,#240046 0%,#3c096c 40%,#5a189a 100%);
+  color:#fff;
+  line-height:1.5;
+  scroll-behavior:smooth;
+}
+
+/* ---------- Layout helpers ---------- */
+.container{max-width:1100px;
+  margin:0 auto;
+  padding:0 24px}
+
+/* ---------- Header / Nav ---------- */
+.header{
+  position:fixed;
+  top:12px;
+  left:0;
+  right:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;padding:12px 28px;
+  border-radius:12px;
+  margin:0 24px;z-index:200;
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(8px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+
+.logo{font-weight:700;
+  font-size:18px;
+  color:#fff}
+
+.nav{display:flex;gap:12px;
+    align-items:center}
+.nav-box{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 16px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.10);
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:all .25s ease;
+}
+.nav-box:hover{background:rgba(255,255,255,0.18)}
+.nav-box.active{
+  background:#fff;
+  color:#111;
+  border-color:#fff;
+  box-shadow:0 6px 30px rgba(255,255,255,0.12),0 0 12px rgba(255,255,255,0.06);
+}
+
+/* dark toggle */
+#darkToggle{background:transparent;
+    border:0;
+    font-size:18px;
+    cursor:pointer;
+    color:#fff}
+    
+body.dark .project-img img {
+  filter: brightness(0.95) contrast(1.05);
+}
+
+/* ---------- Sections ---------- */
+.section{padding:120px 0}
+.section-title{font-size:34px;
+    margin-bottom:14px}
+.lead{color:rgba(255,255,255,0.92);
+    margin-bottom:16px}
+.muted{color:rgba(255,255,255,0.72)}
+
+/* ---------- HERO ---------- */
+.hero-grid{display:grid;
+    grid-template-columns:1fr 360px;
+    align-items:center;gap:40px}
+.hero-title{font-size:44px;
+    line-height:1.05;
+    margin-bottom:8px}
+.hero-title .accent{color:#dfbfff}
+.tagline{color:#e9d7ff;
+    font-weight:600;
+    margin-bottom:14px}
+.hero-desc{max-width:560px;
+    margin-bottom:18px}
+.profile-circle{width:320px;
+    height:320px;
+    border-radius:50%;
+    padding:10px;
+    background:radial-gradient(circle,#7b2cbf,#5a189a);
+    display:flex;
+    align-items:center;
+    justify-content:center}
+.profile-circle img{width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%}
+.hero-buttons{display:flex;
+    gap:12px;
+    margin:18px 0}
+.btn{display:inline-block;
+    padding:10px 18px;
+    border-radius:22px;
+    background:#fff;color:#111;
+    text-decoration:none;
+    font-weight:600;
+    border:0;
+    cursor:pointer}
+.btn.ghost{background:transparent;
+    border:1px solid rgba(255,255,255,0.14);
+    color:#fff}
+
+/* ---------- ABOUT / Experience ---------- */
+/* ========= TIMELINE SECTION ========= */
+
+.timeline-section {
+  padding-top: 40px;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* Titles */
+.timeline-title {
+  color: #00c26e;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Column wrapper */
+.timeline-col {
+  position: relative;
+  padding-left: 30px;
+  border-left: 1px solid #00c26e;
+}
+
+/* Each item */
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+/* Dot */
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  background: #00c26e;
+  border-radius: 50%;
+  position: absolute;
+  left: -39px;
+  top: 8px;
+}
+
+/* Card */
+.timeline-card {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+
+.timeline-card:hover {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.23);
+  transform: translateY(-4px);
+}
+
+.timeline-year {
+  color: #00c26e;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Dark Mode Support */
+body.dark .timeline-col {
+  border-color: #43ffb2;
+}
+
+body.dark .timeline-dot {
+  background: #43ffb2;
+}
+
+body.dark .timeline-card {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.06);
+}
+
+body.dark .timeline-card:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+body.dark .timeline-title {
+  color: #42ffbb;
+}
+
+body.dark .timeline-year {
+  color: #42ffbb;
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .timeline-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---------- SKILLS ---------- */
+.skills-grid{display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:14px;
+    margin-top:12px}
+.skill-card{background:rgba(255,255,255,0.05);
+    padding:14px;
+    border-radius:10px;
+    text-align:center;
+    backdrop-filter:blur(6px)}
+.skill-card img{width: 150px;
+    height: 180px;
+    display:block;
+    margin:0 auto 10px}
+.skill-name{font-weight:600}
+.skill-level{color:rgba(255,255,255,0.78);
+    font-size:13px;
+    margin-top:6px}
+
+/* ---------- PROJECTS ---------- */
+.project-grid{display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+    margin-top:18px}
+.project-card{background:rgba(255,255,255,0.05);
+    padding:18px;
+    border-radius:12px;
+    backdrop-filter:blur(6px)}
+.project-card h3{margin-bottom:8px}
+.project-card .muted{font-size:13px;
+    margin-bottom:8px}
+/* ----- PROJECT IMAGE STYLING ----- */
+
+.project-img {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: #000;
+}
+
+.project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s ease;
+}
+
+.project-card:hover .project-img img {
+  transform: scale(1.07);
+}
+
+/* ---------- RESUME ---------- */
+.resume-section .btn{margin-top:10px}
+
+/* ---------- CONTACT ---------- */
+.contact-grid{display:grid;
+    grid-template-columns:320px 1fr; 
+    gap:24px;
+    align-items:start}
+.contact-card{background:white);
+    padding:14px;
+    border-radius:10px}
+.contact-form{display:flex;
+    flex-direction:column;
+    gap:10px}
+.contact-form input,.contact-form textarea{padding:10px;
+    border-radius:8px;
+    border:0;background:white;
+    color:white}
+
+
+/*PAGE LOAD POP + UP ANIMATION*/
+
+.fadeUp {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    transition: all 0.8s ease;
+}
+
+.fadeUp.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* FULL LIGHT MODE FIX*/
+
+body {
+    background: #ffffff !important;
+    color: #111 !important;
+}
+
+/* All cards in light mode */
+.project-card,
+.glass-card,
+.timeline-card,
+.exp-card,
+.skill-card,
+.contact-card {
+    background: #ffffff !important;
+    color: #111 !important;
+    border: 1px solid #e6e6e6 !important;
+}
+
+/* 
+Force all section backgrounds into white
+so NOTHING stays purple in light mode
+*/
+section {
+    background: #ffffff !important;
+}
+
+/* Input fields light mode */
+input, textarea {
+    background: #f5f5f5 !important;
+    color: #111 !important;
+    border: 1px solid #ccc !important;
+}
+
+/* Light mode nav */
+.nav-link {
+    color: #111 !important;
+}
+.nav-link.active {
+    color: #240046 !important;
+}
+
+/* FULL DARK MODE FIX */
+
+body.dark {
+    background: linear-gradient(135deg,#240046,#3c096c,#5a189a) !important;
+    color: #f8eaff !important;
+}
+
+/* Cards in dark mode */
+body.dark .project-card,
+body.dark .glass-card,
+body.dark .timeline-card,
+body.dark .exp-card,
+body.dark .skill-card,
+body.dark .contact-card {
+    background: rgba(255,255,255,0.12) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.22) !important;
+}
+
+/* Sections in dark mode */
+body.dark section {
+    background: transparent !important;
+}
+
+/* Inputs dark mode */
+body.dark input,
+body.dark textarea {
+    background: rgba(255,255,255,0.10) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,0.25) !important;
+}
+
+/* Nav links dark */
+body.dark .nav-link {
+    color: #fff !important;
+}
+body.dark .nav-link.active {
+    color: #00ffa6 !important;
+}
+
+/* Icon Links Container */
+.icon-links {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+
+/* Round Icons */
+.icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 22px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+/* GitHub Icon */
+.github-icon {
+    background: #111;
+    color: #fff;
+}
+.github-icon:hover {
+    background: #000;
+    transform: translateY(-4px) scale(1.1);
+}
+
+/* LinkedIn Icon */
+.linkedin-icon {
+    background: #0077b5;
+    color: #fff;
+}
+.linkedin-icon:hover {
+    background: #005f8e;
+    transform: translateY(-4px) scale(1.1);
+}
+
+/* LIGHT MODE FIX */
+body:not(.dark) .icon {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* DARK MODE GLASS EFFECT */
+body.dark .icon {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    backdrop-filter: blur(8px);
+}
+
+body.dark .icon:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-4px) scale(1.15);
+}
+
+
+/* ---------- Responsive ---------- */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr 260px;
+    gap:24px}
+  .profile-circle{width:260px;
+    height:260px}
+  .container{padding:0 18px}
+  .header{margin:0 12px}
+  .contact-grid{grid-template-columns:1fr;
+    gap:18px}
+}
+@media(max-width:680px){
+  .hero-grid{grid-template-columns:1fr;gap:18px}
+  .profile-circle{width:220px;height:220px;margin:0 auto}
+  .nav{display:none} /* mobile: keep header minimal; you can add mobile menu later */
+  .header{justify-content:space-between}
+}
+
+
+
+
